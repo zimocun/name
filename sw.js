@@ -1,5 +1,5 @@
 // 离线缓存：先用缓存秒开，同时在后台取新版本
-var CACHE = 'name-v1';
+var CACHE = 'name-v2';
 var FILES = ['./', 'index.html', 'css/app.css', 'js/lunar.js', 'js/data.js', 'js/engine.js', 'js/app.js',
   'manifest.webmanifest', 'icons/sprout-180.png', 'icons/sprout-192.png', 'icons/sprout-512.png', 'icons/sprout-32.png'];
 self.addEventListener('install', function (e) {
