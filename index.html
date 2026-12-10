@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Name">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4f7f2">
+<link rel="apple-touch-icon" href="icons/sprout-180.png">
+<link rel="icon" type="image/png" href="icons/sprout-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<title>Name</title>
+</head>
+<body>
+<div id="app">
+  <main id="views">
+    <section class="view active" id="v-gen"></section>
+    <section class="view" id="v-test"></section>
+    <section class="view" id="v-fav"></section>
+    <section class="view" id="v-set"></section>
+  </main>
+  <nav id="tabbar">
+    <button class="tab active" data-tab="gen"><span class="ti">名</span><span>起名</span></button>
+    <button class="tab" data-tab="test"><span class="ti">测</span><span>测名</span></button>
+    <button class="tab" data-tab="fav"><span class="ti">藏</span><span>收藏</span></button>
+    <button class="tab" data-tab="set"><span class="ti">设</span><span>设置</span></button>
+  </nav>
+  <div id="toast"></div>
+</div>
+<script src="js/lunar.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

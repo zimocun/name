@@ -1,0 +1,21 @@
+// 离线缓存：先用缓存秒开，同时在后台取新版本
+var CACHE = 'name-v1';
+var FILES = ['./', 'index.html', 'css/app.css', 'js/lunar.js', 'js/data.js', 'js/engine.js', 'js/app.js',
+  'manifest.webmanifest', 'icons/sprout-180.png', 'icons/sprout-192.png', 'icons/sprout-512.png', 'icons/sprout-32.png'];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.open(CACHE).then(function (c) {
+    return c.match(e.request, { ignoreSearch: true }).then(function (hit) {
+      var net = fetch(e.request.url, { cache: 'no-cache' }).then(function (r) { if (r && r.ok) c.put(e.request, r.clone()); return r; }).catch(function () { return hit; });
+      return hit || net;
+    });
+  }));
+});
