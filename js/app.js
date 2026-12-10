@@ -15,8 +15,9 @@
   fitHeight(); window.addEventListener('resize', fitHeight);
 
   var SURS = '王李张刘陈杨黄赵吴周徐孙马朱胡郭何林高罗郑梁谢宋唐许韩冯邓曹彭曾肖田董袁潘蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦付方白邹孟熊秦邱江尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵万钱严覃武戴莫孔向汤温康施文牛樊葛邢安齐易乔伍庞颜倪庄聂章鲁岳翟殷詹申欧耿关兰焦俞左柳甘祝包宁尚符舒阮柯纪梅童凌毕单季裴霍涂成苗谷盛曲翁冉骆蓝路游辛靳管柴蒙鲍华喻祁蒲房滕屈饶解牟艾尤阳时穆农司卓古吉缪简车项连芦麦褚娄窦戚岑景党宫费卜冷晏席卫米柏宗瞿桂全佟应臧闵苟邬边卞姬师和仇栾隋商刁沙荣巫寇桑郎甄丛仲虞敖巩明佘池查麻苑迟邝';
-  var BOOK_KEYS = ['诗经', '楚辞', '乐府', '八大家'];
-  var F = load('nm.form', { surname: '王', gender: 'f', len: 2, books: BOOK_KEYS.slice(), strict: true, fixed: '', fixedPos: 1, pref: [], birth: '', btime: '' });
+  var BOOK_KEYS = ['诗经', '楚辞', '乐府', '八大家', '庄子', '四书', '五经', '古文'];
+  var F = load('nm.form', { booksVer: 3, surname: '王', gender: 'f', len: 2, books: BOOK_KEYS.slice(), strict: true, fixed: '', fixedPos: 1, pref: [], birth: '', btime: '' });
+  if (F.booksVer !== 3) { ['庄子', '四书', '五经', '古文'].forEach(function (b) { if (F.books.indexOf(b) < 0) F.books.push(b); }); F.booksVer = 3; }
   var BLOCK = load('nm.block', ND.stock + '婉萱');
   var FAV = load('nm.fav', []);
   var R = null, surMore = false, tab = 'gen';
@@ -78,7 +79,7 @@
     var bzHtml = bz ? '<div class="bz">八字 <b>' + bz.gz.join(' ') + '</b><br>农历' + bz.lunar + '<br>五行：' +
       ['金', '木', '水', '火', '土'].map(function (k) { return '<span class="wx wx-' + k + '">' + k + '</span>' + bz.cnt[k]; }).join('　') +
       '<br>较弱：' + bz.weak.join('、') + '（已自动勾选，可改）</div>' : '';
-    var html = '<header class="topbar"><h1>Name · 起名</h1><p>名出诗经楚辞，兼顾五格音律</p></header><div class="scroll" id="genScroll">' +
+    var html = '<header class="topbar"><h1>Name · 起名</h1><p>名出诗书经典，兼顾五格音律</p></header><div class="scroll" id="genScroll">' +
       '<div class="card">' +
         '<div class="row"><div class="lab">姓氏<button class="more" data-act="surmore">' + (surMore ? '收起' : '更多姓氏 ›') + '</button></div>' +
           '<input class="inp" id="surInp" maxlength="2" value="' + esc(F.surname) + '" placeholder="输入姓氏，如：王、欧阳">' +
@@ -171,11 +172,11 @@
       '<div class="hint">起名时不会用到这些字。直接增删文字即可，不用分隔。</div>' +
       '<div class="inline" style="margin-top:6px"><button class="btn" data-act="saveBlock" style="margin-top:6px">保存</button><button class="btn ghost" data-act="resetBlock" style="margin-top:6px">恢复默认</button></div></div>' +
       '<div class="card about"><h3>说明</h3>' +
-      '名字取自《诗经》、楚辞、两汉乐府（含古诗十九首）和唐宋八大家（韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩）的诗词，共一万余首。两个字取自同一句诗，相邻或相近的更优先。<br>' +
+      '名字取自《诗经》、楚辞、两汉乐府（含古诗十九首）、唐宋八大家（韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩）的诗词，以及《庄子》、四书（论语、孟子、大学、中庸）、五经（尚书、礼记、周易、左传，诗经见上）和《古文观止》。两个字取自同一句，相邻或相近的更优先。<br>' +
       '五格按康熙字典笔画计算（繁体字形，部首按原部计，如氵算4画、艹算6画）；三才看天格人格地格五行生克。<br>' +
       '字的五行按部首字义推定，没有明显部首的按读音推定，各家说法不一，仅供参考；八字五行只统计四柱八字，不论旺衰。<br>' +
       '评分综合五格、三才、声调平仄、声母韵母、偏旁和出处，只是参考，最终还请凭自己的喜好。</div>' +
-      '<div class="card about"><h3>数据来源</h3>诗词：Werneror/Poetry（MIT）；字义参考：chinese-xinhua（MIT）；历法：lunar-javascript（MIT）；笔画：Unicode Unihan。所有数据都在手机本地，不联网、不上传。</div>' +
+      '<div class="card about"><h3>数据来源</h3>诗词：Werneror/Poetry（MIT）；四书：chinese-poetry（MIT）；庄子、尚书、礼记、周易、左传、古文观止：维基文库；字义参考：chinese-xinhua（MIT）；历法：lunar-javascript（MIT）；笔画：Unicode Unihan。所有数据都在手机本地，不联网、不上传。</div>' +
       '</div>';
   }
 

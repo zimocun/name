@@ -25,6 +25,8 @@
     '那': ['nā', 'na', 1], '折': ['shé', 'she', 2], '褚': ['chǔ', 'chu', 3], '繁': ['pó', 'po', 2], '隗': ['wěi', 'wei', 3], '燕': ['yān', 'yan', 1], '纪': ['jǐ', 'ji', 3] };
   var BAD = ['shabi', 'baichi', 'siwang', 'feiwu', 'wuchi', 'gouzi', 'zhutou', 'sile', 'wuyong', 'wangba', 'jiba', 'diaosi', 'bendan', 'choudan', 'gundan', 'sima', 'tamade', 'shagua', 'laji', 'beiju', 'yaoming', 'xiasi', 'bisi', 'gousi'];
 
+  // 现代常用词，作名字显得平淡
+  var COMMON = ['知道', '如此', '然后', '自然', '适宜', '和平', '明白', '善良', '美丽', '安全', '健康', '平安', '成功', '温柔', '欢喜', '喜欢', '容易', '简单', '真心', '心意', '意思', '思想', '文章', '道理', '光明', '安静', '清楚', '丰富', '永远', '开心', '舒适', '和谐', '协和', '温和', '直道', '正直', '明道', '知行', '通达', '和顺'];
   function n81(n) { return n > 81 ? ((n - 1) % 80) + 1 : n; }
   function info(c, isSur, pos, surStr) {
     var d = C[c];
@@ -97,11 +99,13 @@
     var book = p[0], t = p[1], a = p[2];
     if (book === '诗经') return '《诗经·' + t.replace(/\s+/g, '·') + '》';
     if (book === '楚辞') return '楚辞·' + a + '《' + t.replace(/\s+/g, '·') + '》';
+    if (book === '庄子' || book === '四书' || book === '五经') return '《' + t + '》';
+    if (book === '古文') return (a || '') + '《' + t + '》 · 古文观止';
     if (book === '乐府') return (t.indexOf('古诗十九首') >= 0 ? '' : '汉乐府') + '《' + t.replace(/\s+/g, '·') + '》';
     return a + '《' + t + '》';
   }
 
-  var BOOKS = { '诗经': '诗经', '楚辞': '楚辞', '乐府': '汉乐府', '八大家': '唐宋八大家' };
+  var BOOKS = { '诗经': '诗经', '楚辞': '楚辞', '乐府': '汉乐府', '八大家': '唐宋八大家', '庄子': '庄子', '四书': '四书', '五经': '五经', '古文': '古文观止' };
 
   // 生成候选
   function generate(o) {
@@ -144,6 +148,7 @@
             else if (!allowed[c1] || !allowed[c2]) continue;
             if ((fixed && c1 !== fixed && !allowed[c1]) || (fixed && c2 !== fixed && !allowed[c2])) continue;
             var nm = c1 + c2;
+            if (COMMON.indexOf(nm) >= 0) continue;
             var dd = pos[y] - pos[x];
             if (!seen[nm] || seen[nm].d > dd) { var cc = { g: nm, line: ln, pi: pi, d: dd }; if (!seen[nm]) cands.push(cc); else cands[seen[nm].i] = cc; seen[nm] = { d: dd, i: seen[nm] ? seen[nm].i : cands.length - 1 }; }
           }
@@ -159,7 +164,7 @@
         if (w.ren.luck === 0 || w.di.luck === 0 || w.zong.luck === 0) return;
       }
       var ev = evaluate(sur, given, o.pref);
-      var bonus = (cd.d === 1 ? 8 : cd.d === 2 ? 3 : -4) + ({ '诗经': 5, '楚辞': 4, '乐府': 3 }[ND.poems[cd.pi][0]] || 0);
+      var bonus = (cd.d === 1 ? 8 : cd.d === 2 ? 3 : -4) + ({ '诗经': 5, '楚辞': 4, '乐府': 3, '庄子': 3, '四书': 3, '五经': 3, '古文': 3 }[ND.poems[cd.pi][0]] || 0);
       given.forEach(function (x) { if (o.gender && o.gender !== 'n' && x.g === o.gender) bonus += 3; });
       ev.raw += bonus; ev.score = Math.max(55, Math.min(99, Math.round(60 + ev.raw * 0.6)));
       if (ev.raw < 0) return;
