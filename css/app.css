@@ -80,3 +80,7 @@ textarea.inp { min-height: 110px; font-size: 18px; letter-spacing: 3px; line-hei
 #toast.show { opacity: 1; }
 details summary { list-style: none; cursor: pointer; }
 details summary::-webkit-details-marker { display: none; }
+.nc-right { display: flex; align-items: flex-start; gap: 6px; }
+.heart { border: 0; background: none; font-size: 30px; line-height: 1; color: var(--text3); padding: 0 2px; width: 40px; height: 40px; margin: -4px -6px 0 0; transition: transform .15s; }
+.heart.on { color: #e26d7f; }
+.heart:active { transform: scale(1.25); }

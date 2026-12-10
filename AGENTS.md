@@ -6,5 +6,5 @@
 - `js/engine.js`：`window.NE`，五格（康熙笔画，繁体字形按原部首计）、三才、音律、字形评分，按诗句取字生成候选，测名分析。
 - `js/app.js`：界面。设置存 localStorage：`nm.form`、`nm.block`、`nm.fav`。
 - `js/lunar.js`：lunar-javascript（MIT），用于八字五行，原样拷贝。
-- 改了任何文件要提高 `sw.js` 的 `CACHE`（现为 `name-v3`）。
+- 改了任何文件要提高 `sw.js` 的 `CACHE`（现为 `name-v4`）。
 - 不联网、不加统计。仓库是公开的（GitHub Pages：https://zimocun.github.io/name/），不要写入个人信息。只在用户要求时提交推送。

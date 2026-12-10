@@ -58,12 +58,13 @@
     return '<div class="nc">' +
       '<div class="nc-top"><div><div class="nc-name"><i>' + it.sur.map(function (x) { return x.c; }).join('') + '</i>' + g + '</div>' +
       '<div class="nc-py">' + it.sur.concat(it.given).map(function (x) { return x.py; }).join(' ') + '</div></div>' +
-      '<div class="score"><b>' + it.ev.score + '</b><small>综合</small></div></div>' +
+      '<div class="nc-right"><div class="score"><b>' + it.ev.score + '</b><small>综合</small></div>' +
+        (kind === 'fav' ? '<button class="heart on" data-act="unfav" data-n="' + name + '" aria-label="取消收藏">♥</button>' :
+          '<button class="heart' + (isFav(name) ? ' on' : '') + '" data-act="fav" data-i="' + idx + '" data-k="' + kind + '" aria-label="收藏">' + (isFav(name) ? '♥' : '♡') + '</button>') +
+      '</div></div>' +
       src + '<div class="chs">' + chs + '</div><div class="wg">' + wgh + '</div>' +
       (it.ev.notes.length ? '<div class="notes">' + esc(it.ev.notes.join('；')) + '</div>' : '') +
       '<div class="nc-acts">' +
-        (kind === 'fav' ? '<button data-act="unfav" data-n="' + name + '">移除</button>' :
-          '<button data-act="fav" data-i="' + idx + '" data-k="' + kind + '" class="' + (isFav(name) ? 'on' : '') + '">' + (isFav(name) ? '♥ 已收藏' : '♡ 收藏') + '</button>') +
         '<button data-act="copy" data-n="' + name + '">复制</button>' +
       '</div></div>';
   }
@@ -161,7 +162,7 @@
   function renderFav() {
     var items = FAV.map(favItem).filter(Boolean);
     $('#v-fav').innerHTML = '<header class="topbar"><h1>收藏</h1><p>喜欢的名字放在这里，方便比较</p></header><div class="scroll">' +
-      (items.length ? items.map(function (it, i) { return card(it, i, 'fav'); }).join('') : '<div class="empty">还没有收藏<br>在起名结果里点“♡ 收藏”</div>') + '</div>';
+      (items.length ? items.map(function (it, i) { return card(it, i, 'fav'); }).join('') : '<div class="empty">还没有收藏<br>在起名结果里点名字右上角的 ♡</div>') + '</div>';
   }
 
   // ---------- 设置 ----------
@@ -220,7 +221,7 @@
         if (isFav(name)) { FAV = FAV.filter(function (f) { return f.name !== name; }); toast('已取消收藏'); }
         else { FAV.unshift({ name: name, line: it.line, pi: it.pi }); toast('已收藏'); }
         save('nm.fav', FAV);
-        a.classList.toggle('on', isFav(name)); a.textContent = isFav(name) ? '♥ 已收藏' : '♡ 收藏';
+        a.classList.toggle('on', isFav(name)); a.textContent = isFav(name) ? '♥' : '♡';
         break;
       case 'unfav': FAV = FAV.filter(function (f) { return f.name !== a.dataset.n; }); save('nm.fav', FAV); renderFav(); break;
       case 'copy':
